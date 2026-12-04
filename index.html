@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>【漢室機密檔案：丞相的四重密令】｜《出師表》iPad 課堂解謎</title>
+<style>
+:root{--paper:#F7F3E9;--pd:#ECE5D5;--ink:#1F1C18;--red:#A62C2B;--gold:#C59B27;--green:#2C5E43}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:18px/1.6 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--paper) radial-gradient(rgba(197,155,39,.12) 1px,transparent 0) 0 0/28px 28px;touch-action:manipulation;min-height:100vh;min-height:100dvh;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.serif,h1,h2,h3,.bingo,.cw,.ci{font-family:"Songti TC","Noto Serif TC","STSong","PMingLiU",serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;min-height:52px;padding:0 20px;border-radius:14px;font-weight:700;touch-action:manipulation}
+button:active{transform:scale(.96)}
+button:disabled{cursor:not-allowed}
+.hidden{display:none!important}
+.wrap{max-width:1040px;margin:0 auto;padding:14px 16px}
+.top{position:sticky;top:0;z-index:30;background:var(--ink);color:var(--paper);border-bottom:3px solid var(--gold);padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:12px}
+.seal{width:52px;height:52px;border-radius:12px;background:var(--red);border:1px solid var(--gold);display:grid;place-items:center;font-size:30px;font-weight:900}
+.tag{font-size:14px;padding:1px 10px;border-radius:6px;background:rgba(197,155,39,.2);color:var(--gold);border:1px solid rgba(197,155,39,.4);font-weight:700}
+h1{margin:2px 0 0;font-size:26px;line-height:1.2}
+.timer{display:flex;align-items:center;gap:8px;background:rgba(247,243,233,.1);border:1px solid rgba(197,155,39,.35);border-radius:14px;padding:6px 10px}
+.tm{font:700 34px/1 ui-monospace,"SF Mono",Menlo,monospace;color:var(--gold);padding:6px 10px;border-radius:8px;font-variant-numeric:tabular-nums}
+.b-go{background:var(--green);color:var(--paper)}.b-pause{background:var(--gold);color:var(--ink)}.b-reset{background:rgba(247,243,233,.18);color:var(--paper);padding:0 16px}
+.b-text{background:var(--paper);color:var(--ink);border:2px solid var(--gold)}
+@keyframes urg{0%,100%{background:#A62C2B;color:#fff}50%{background:#7A1C1B;color:#FDE68A}}
+.timer-urgent{animation:urg 1s infinite}
+.brief{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:rgba(236,229,213,.9);border:1px solid rgba(197,155,39,.4);border-radius:14px;padding:12px 16px;font-size:17px;margin-bottom:14px}
+.brief b.r{color:var(--red)}
+.sid{display:flex;align-items:center;gap:8px;font-weight:700}
+.sid input{width:110px;height:48px;padding:0 12px;border-radius:10px;border:1px solid rgba(197,155,39,.6);background:#fff;font-size:18px}
+#stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.step{min-height:56px;padding:0 8px;border:2px solid rgba(197,155,39,.6);background:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px;font-family:"Songti TC","Noto Serif TC",serif}
+.step i{font-style:normal;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.1);display:grid;place-items:center;font-size:15px;flex:none}
+.step.cur{background:var(--red);color:var(--paper);border-color:var(--gold);box-shadow:0 0 0 3px rgba(197,155,39,.5)}
+.step.done{background:var(--green);color:var(--paper);border-color:var(--green)}
+.step.lock{background:var(--pd);color:rgba(31,28,24,.45);border-color:rgba(31,28,24,.1)}
+.card{background:linear-gradient(180deg,#FCFBF7,#F4EFE2);border:1.5px solid rgba(197,155,39,.5);box-shadow:0 6px 20px rgba(31,28,24,.06),inset 0 0 0 3px rgba(247,243,233,.9);border-radius:20px;padding:22px}
+.ch{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(197,155,39,.35);padding-bottom:12px;margin-bottom:16px}
+.ch div{display:flex;align-items:center;gap:10px}
+.ch h2{margin:0;font-size:23px}
+.no{background:var(--ink);color:var(--gold);padding:2px 12px;border-radius:8px;font-weight:700;font-size:17px;font-family:"Songti TC","Noto Serif TC",serif}
+.chip{font-size:15px;font-weight:700;padding:4px 14px;border-radius:99px;background:var(--pd);color:rgba(31,28,24,.6);border:1px solid rgba(31,28,24,.1)}
+.chip.ok{background:var(--green);color:var(--paper);border-color:var(--green)}.chip.bad{background:var(--red);color:var(--paper);border-color:var(--red)}.chip.act{background:rgba(197,155,39,.3);color:var(--ink);border-color:rgba(197,155,39,.6)}
+.hint{text-align:center;margin:0 0 10px}
+.note{margin-bottom:16px;padding:12px 16px;border-radius:12px;background:rgba(166,44,43,.1);border:1px solid rgba(166,44,43,.4);text-align:center;font-weight:700}
+.note b{color:var(--red)}
+#bingo-msg{min-height:48px;text-align:center;font:900 32px/1.4 "Songti TC","Noto Serif TC",serif;color:var(--red)}
+#bingo{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:820px;margin:0 auto}
+.bingo{position:relative;min-height:130px;padding:14px;border-radius:16px;border:2px solid rgba(197,155,39,.6);background:#FFFDF7;font-weight:700;font-size:clamp(19px,2.9vw,26px);line-height:1.5;display:flex;align-items:center;justify-content:center;text-align:center}
+.bingo.on{background:#FFE9A8;border-color:var(--gold)}
+.bingo.on::after{content:"✓";position:absolute;top:4px;right:12px;font-size:30px;color:var(--red)}
+.bingo.line{box-shadow:0 0 0 4px var(--red)}
+.clue{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.75);padding:12px 14px;border-radius:14px;border:1px solid rgba(197,155,39,.28);margin-bottom:10px}
+.clue .k{flex:none;font-weight:700;color:var(--red);background:rgba(166,44,43,.1);padding:0 10px;border-radius:8px;white-space:nowrap}
+.clue p,.cl p{margin:0}
+.box{background:rgba(31,28,24,.05);border:1px solid rgba(197,155,39,.35);border-radius:14px;padding:18px 10px;margin-top:6px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
+.grp{display:flex;gap:6px}
+.sep{color:var(--gold);font-weight:700;font-size:24px}
+.ci{width:56px;height:64px;text-align:center;font-weight:700;font-size:28px;border-radius:14px;background:#fff;border:2px solid rgba(31,28,24,.28);padding:0;caret-color:var(--red);transition:all .15s;-webkit-appearance:none;appearance:none}
+.ci.n{font-family:ui-monospace,Menlo,monospace}
+.ci:focus{outline:0;border-color:var(--gold);background:#FFFDF7;box-shadow:0 0 0 4px rgba(197,155,39,.35)}
+.ci::placeholder{color:rgba(31,28,24,.2)}
+.shake-error{animation:sh .35s;border-color:var(--red)!important;background:#FEF2F2!important}
+@keyframes sh{0%,100%{transform:translateX(0)}25%,75%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+.ml{background:rgba(255,255,255,.75);border:1px solid rgba(197,155,39,.3);border-radius:14px;padding:14px;margin-bottom:14px}
+.ml .t{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin-bottom:6px}
+.ml .t b{color:var(--green)}.ml .t b.r{color:var(--red)}.ml .t span{font-size:16px;color:rgba(31,28,24,.65)}
+.ml .box{background:none;border:0;padding:6px 0}
+.ml .ci{width:52px;height:58px;font-size:26px}
+.ml .b9 .ci{width:46px;height:56px;font-size:24px}
+.cwbox{background:rgba(236,229,213,.7);border:1px solid rgba(197,155,39,.4);border-radius:16px;padding:12px;overflow-x:auto}
+#cw{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:3px;min-width:640px;max-width:900px;margin:0 auto}
+.e{aspect-ratio:1;border-radius:6px;background:rgba(31,28,24,.04)}
+.cell{position:relative;aspect-ratio:1}
+.cw{width:100%;height:100%;padding:0;text-align:center;font-weight:700;font-size:22px;border-radius:8px;background:#fff;border:2px solid rgba(31,28,24,.3);caret-color:var(--red);-webkit-appearance:none;appearance:none}
+.cw:focus{outline:0;border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(197,155,39,.4);z-index:5;position:relative}
+.cw.x{background:#FFF9E6;border:2px solid var(--gold)}
+.bd{position:absolute;top:-6px;left:-3px;z-index:6;pointer-events:none;background:var(--red);color:var(--paper);font:700 11px/1.3 sans-serif;padding:0 4px;border-radius:4px}
+.cwtip{text-align:center;font-size:15px;color:rgba(31,28,24,.65);margin:10px 0 0}
+.cls{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.cl{background:rgba(255,255,255,.8);border-radius:14px;padding:14px;border:1px solid rgba(44,94,67,.35)}
+.cl.v{border-color:rgba(166,44,43,.35)}
+.cl h3{margin:0 0 10px;font-size:18px;color:var(--green)}.cl.v h3{color:var(--red)}
+.cl .it{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:12px;background:rgba(247,243,233,.8);border:1px solid rgba(197,155,39,.25);margin-bottom:10px;font-size:17px;cursor:pointer;min-height:56px}
+.cl .it:active{background:rgba(197,155,39,.2)}
+.cl .it span{flex:none;background:var(--green);color:var(--paper);font-weight:700;font-size:15px;padding:0 8px;border-radius:6px;white-space:nowrap}.cl.v .it span{background:var(--red)}
+.foot{margin-top:18px;padding-top:14px;border-top:1px solid rgba(197,155,39,.3);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.foot .m{flex:1;min-width:200px;margin:0;font-weight:700;font-size:17px}.m.r{color:var(--red)}.m.g{color:var(--green)}
+.b-red{background:var(--red);color:var(--paper);border:1px solid var(--gold);font-size:19px;padding:0 26px}.b-grn{background:var(--green);color:var(--paper);border:1px solid var(--gold);font-size:19px;padding:0 26px}
+.sum{margin-top:18px;border:2px solid rgba(197,155,39,.65);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.sum h3{margin:0;font-size:20px}.sum p{margin:0;font-size:17px}
+.b-clr{background:var(--pd);border:1px solid rgba(31,28,24,.2);font-weight:500}
+.ov{position:fixed;inset:0;background:rgba(31,28,24,.5);z-index:40;display:none}.ov.show{display:block}
+.dr{position:fixed;top:0;right:0;height:100%;width:min(600px,100%);background:var(--paper);border-left:3px solid var(--gold);z-index:50;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.25)}
+.dr.open{transform:none}
+.dh{background:var(--ink);color:var(--paper);padding:14px 16px;padding-top:max(14px,env(safe-area-inset-top));display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.dh h3{margin:0;font-size:20px}
+.dh button{min-height:48px;padding:0 14px;font-size:16px}
+#hl{background:rgba(197,155,39,.2);color:var(--gold);border:1px solid rgba(197,155,39,.5)}#hl.on{background:var(--gold);color:var(--ink)}
+.dx{background:rgba(247,243,233,.15);color:var(--paper);width:48px;padding:0!important;font-size:22px}
+#otext{padding:18px 20px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;font-family:"Songti TC","Noto Serif TC",serif;font-size:21px;line-height:2}
+#otext p{margin:0 0 16px;text-indent:2em}
+#otext b{font:700 14px sans-serif;text-indent:0;background:var(--ink);color:var(--gold);padding:2px 8px;border-radius:5px;margin-right:6px;vertical-align:middle}
+.hl1{background:rgba(197,155,39,.32);border-bottom:2px solid var(--gold);font-weight:700;border-radius:3px}
+.hl2{background:rgba(166,44,43,.16);border-bottom:2px solid var(--red);color:var(--red);font-weight:700;border-radius:3px}
+.modal{position:fixed;inset:0;background:rgba(31,28,24,.7);z-index:60;display:none;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}
+.modal .card{max-width:560px;width:100%;text-align:center;border:2px solid var(--gold);padding:30px;max-height:94vh;overflow-y:auto}
+.modal .seal{width:76px;height:76px;margin:0 auto 12px;font-size:30px}
+.modal h2{font-size:32px;font-weight:900;margin:6px 0}
+.rv{background:rgba(255,255,255,.85);border:1px solid rgba(197,155,39,.45);border-radius:14px;padding:16px;text-align:left;margin:16px 0;font-size:17px}
+.rv h4{margin:0 0 6px;color:var(--red);font-size:18px}.rv p{margin:0}
+.b-ink{width:100%;background:var(--ink);color:var(--gold);border:1px solid var(--gold);font-size:19px}
+footer{text-align:center;padding:14px;font-size:14px;color:rgba(31,28,24,.55);border-top:1px solid rgba(197,155,39,.2)}
+@media(max-width:820px){h1{font-size:22px}.cls{grid-template-columns:1fr}.step small{display:none}.card{padding:16px}.ci{width:48px;height:58px;font-size:24px}.ml .b9 .ci{width:38px}}
+@media(max-width:560px){body{font-size:16px}.tm{font-size:28px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <div class="brand"><div class="seal serif">漢</div><div><span class="tag">蜀漢機密檔案</span><h1>丞相的四重密令</h1></div></div>
+ <div class="timer"><span class="tm" id="timer-display">06:00</span>
+  <button class="b-go" onclick="startTimer()" aria-label="開始計時">▶ 開始</button>
+  <button class="b-pause" onclick="pauseTimer()" aria-label="暫停計時">❚❚ 暫停</button>
+  <button class="b-reset" onclick="resetTimer()" aria-label="重置計時">↻</button></div>
+ <button class="b-text" onclick="toggleDrawer()">📜 檢索原文</button>
+</div></header>
+
+<main class="wrap">
+ <div class="brief">
+  <div><b class="r serif">任務簡報：</b>限時 6 分鐘，<b class="r">須依序闖關</b>：過了第一關（九宮格賓果）才會解鎖第二關（六位數密碼），再到第三關（雙重核心密令），最後第四關（縱橫填字）！</div>
+  <div class="sid"><label for="sid-1">學號（2位）：</label><input id="sid-1" inputmode="numeric" placeholder="學號 1" autocomplete="off"><input id="sid-2" inputmode="numeric" placeholder="學號 2" autocomplete="off"></div>
+ </div>
+ <nav id="stepper" aria-label="關卡進度"></nav>
+
+ <section class="card" id="st0">
+  <div class="ch"><div><span class="no">第一關</span><h2>九宮格文意賓果</h2></div><span class="chip" id="bd0">待解鎖</span></div>
+  <p class="hint">聽老師唸出提示，點選對應的原文格子（再點一次取消）。完成本關任務即可過關。</p>
+  <div id="bingo-msg"></div><div id="bingo"></div>
+ </section>
+
+ <section class="card" id="st1">
+  <div class="ch"><div><span class="no">第二關</span><h2>六位數文本密碼鎖</h2></div><span class="chip" id="bd1">待解鎖</span></div>
+  <div class="clue"><span class="k">第 1–2 碼</span><p>諸葛亮自述從「受任於敗軍之際」至今歷經的年數。</p></div>
+  <div class="clue"><span class="k">第 3–4 碼</span><p>整篇《出師表》節錄原文中，明確出現<b>「先帝」</b>的總次數。</p></div>
+  <div class="clue"><span class="k">第 5–6 碼</span><p>全文自謙詞<b>「愚」</b>與自稱<b>「臣」</b>出現的次數相加（不含通稱）。</p></div>
+  <div class="box" id="s1box"></div>
+ </section>
+
+ <section class="card" id="st2">
+  <div class="ch"><div><span class="no">第三關</span><h2>丞相的雙重核心密令</h2></div><span class="chip" id="bd2">待解鎖</span></div>
+  <div class="ml"><div class="t"><b>🔑 密令一｜治國鐵律（6字，不含標點）</b><span>總結「先漢所以興隆」的關鍵做法</span></div><div class="box" id="s2abox"></div></div>
+  <div class="ml"><div class="t"><b class="r">🔥 密令二｜北伐急迫性（9字，不含標點）</b><span>為何丞相堅持北伐？點出當前蜀漢處境的關鍵判斷</span></div><div class="box b9" id="s2bbox"></div></div>
+  <p class="hint" style="font-size:15px;color:rgba(31,28,24,.6)">答案可用繁體或簡體輸入，系統會自動轉為繁體顯示。</p>
+ </section>
+
+ <section class="card" id="st3">
+  <div class="ch"><div><span class="no">第四關</span><h2>忠臣與先帝・縱橫交會填字</h2></div><span class="chip" id="bd3">待解鎖</span></div>
+  <div class="note">📜 本關答案都在原文<b>第六段</b>中，請點右上角「檢索原文」查找。<br><small>金框為縱橫交會共用字</small></div>
+  <div class="cwbox"><div id="cw"></div><p class="cwtip">點擊任一白格即可輸入中文字（支援注音／手寫／拼音），填寫後自動跳至下一格；答案可用繁體或簡體。</p></div>
+  <div class="cls"><div class="cl"><h3>⇄ 橫向線索（由左至右）</h3><div id="clH"></div></div><div class="cl v"><h3>⇅ 縱向線索（由上至下）</h3><div id="clV"></div></div></div>
+ </section>
+
+ <section class="card sum">
+  <div><h3 class="serif">🏵 四重密令總進度</h3><p id="summary-feedback">已通過 0 / 4 關，請依序完成。</p></div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="b-clr" onclick="resetAllAnswers()">🧹 清空重填</button><button class="b-red serif" onclick="openMedal()">🔓 開啟北伐金牌</button></div>
+ </section>
+</main>
+
+<div class="ov" id="ov" onclick="toggleDrawer()"></div>
+<aside class="dr" id="dr" aria-label="原文">
+ <div class="dh"><h3 class="serif">📖 《出師表》原文檢索卷軸</h3><div style="display:flex;gap:8px"><button id="hl" onclick="toggleHL()">標示「先帝／愚臣」</button><button class="dx" onclick="toggleDrawer()" aria-label="關閉">✕</button></div></div>
+ <div id="otext"><p><b>第一段</b>臣亮言：先帝創業未半而中道崩殂，今天下三分，益州疲敝，此誠危急存亡之秋也。然侍衞之臣不懈於內，忠志之士忘身於外者，蓋追先帝之殊遇，欲報之於陛下也。誠宜開張聖聽，以光先帝遺德，恢弘志士之氣，不宜妄自菲薄，引喻失義，以塞忠諫之路也。</p>
+<p><b>第二段</b>宮中府中，俱為一體，陟罰臧否，不宜異同。若有作奸犯科及為忠善者，宜付有司論其刑賞，以昭陛下平明之治，不宜偏私，使內外異法也。</p>
+<p><b>第三段</b>侍中、侍郎郭攸之、費禕、董允等，此皆良實，志慮忠純，是以先帝簡拔以遺陛下。愚以為宮中之事，事無大小，悉以咨之，然後施行，必能裨補闕漏，有所廣益。</p>
+<p><b>第四段</b>將軍向寵，性行淑均，曉暢軍事，試用於昔日，先帝稱之曰能，是以衆議舉寵為督。愚以為營中之事，悉以咨之，必能使行陣和穆，優劣得所。</p>
+<p><b>第五段</b>親賢臣，遠小人，此先漢所以興隆也；親小人，遠賢臣，此後漢所以傾頹也。先帝在時，每與臣論此事，未嘗不歎息痛恨於桓、靈也。侍中、尚書、長史、參軍，此悉貞亮死節之臣也，願陛下親之信之，則漢室之隆，可計日而待也。</p>
+<p><b>第六段</b>臣本布衣，躬耕於南陽，苟全性命於亂世，不求聞達於諸侯。先帝不以臣卑鄙，猥自枉屈，三顧臣於草廬之中，諮臣以當世之事，由是感激，遂許先帝以驅馳。後值傾覆，受任於敗軍之際，奉命於危難之間，爾來二十有一年矣。先帝知臣謹慎，故臨崩寄臣以大事也。受命以來，夙夜憂歎，恐託付不效，以傷先帝之明，故五月渡瀘，深入不毛。今南方已定，兵甲已足，當獎率三軍，北定中原，庶竭駑鈍，攘除姦凶，興復漢室，還於舊都。此臣所以報先帝而忠陛下之職分也。至於斟酌損益，進盡忠言，則攸之、禕、允之任也。</p>
+<p><b>第七段</b>願陛下託臣以討賊興復之效，不效，則治臣之罪，以告先帝之靈；若無興德之言，則責攸之、禕、允等之慢，以彰其咎。陛下亦宜自課，以諮諏善道，察納雅言。深追先帝遺詔，臣不勝受恩感激。</p>
+<p><b>第八段</b>今當遠離，臨表涕泣，不知所云。</p></div>
+</aside>
+
+<div class="modal" id="modal"><div class="card">
+ <div class="seal serif">丞相</div>
+ <span class="chip act">四重暗碼全數破譯成功</span>
+ <h2 class="serif">北伐金牌・已開啟</h2>
+ <p id="victory-time-text" style="font-weight:700;color:var(--green);margin:0">通關剩餘時間：06:00</p>
+ <div class="rv"><h4>📜 30 秒課堂核心點評</h4><p>諸葛亮在全篇節錄中提及<b>「先帝」13 次</b>，自謙「愚」與自稱「臣」合計亦為 <b>13 次</b>——數字的巧合背後，正是他將畢生忠誠與先帝託付緊密相繫的生命重量。在縱橫交會的網格中，所有「臣」的奔走與「先帝」的知遇緊緊相扣，從「臣本布衣」走向「報先帝而忠陛下」，這份《出師表》不僅是臨別叮嚀，更是一份<b>「親賢臣，遠小人」</b>的治國藍圖。</p></div>
+ <button class="b-ink serif" onclick="closeModal()">收執金牌，返回課堂</button>
+</div></div>
+<footer>國文課堂微型遊戲設計 ｜ 《出師表》四重極限解碼（iPad 互動版）</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* 簡→繁（答案相關用字）與全形數字轉換：輸入後自動轉成繁體顯示 */
+const S2T={'亲':'親','贤':'賢','远':'遠','诚':'誠','报':'報','职':'職','谨':'謹','阶':'階','陛':'陛'};
+const norm=v=>v.trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/./g,c=>S2T[c]||c);
+let total=360,tick=null,ac=null;
+function showTime(){const d=$('#timer-display');d.textContent=String(Math.floor(total/60)).padStart(2,'0')+':'+String(total%60).padStart(2,'0');d.classList.toggle('timer-urgent',total<=30&&total>0)}
+function prepAudio(){try{const A=window.AudioContext||window.webkitAudioContext;if(!ac&&A)ac=new A();if(ac&&ac.state==='suspended')ac.resume()}catch(e){}}
+function alarm(){prepAudio();if(!ac)return;const t=ac.currentTime;for(let i=0;i<10;i++){const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=i%2?880:660;g.gain.setValueAtTime(.25,t+i*.4);g.gain.setValueAtTime(0,t+i*.4+.28);o.connect(g);g.connect(ac.destination);o.start(t+i*.4);o.stop(t+i*.4+.3)}}
+function startTimer(){prepAudio();if(tick)return;tick=setInterval(()=>{if(total>0){total--;showTime()}else{pauseTimer();alarm();$('#summary-feedback').innerHTML='<b style="color:var(--red)">⏰ 時間到！請各組停止作答，核對目前破譯進度。</b>'}},1000)}
+function pauseTimer(){clearInterval(tick);tick=null}
+function resetTimer(){pauseTimer();total=360;showTime()}
+function toggleDrawer(){$('#dr').classList.toggle('open');$('#ov').classList.toggle('show')}
+let hlOn=false,raw='';
+function toggleHL(){const c=$('#otext');if(!raw)raw=c.innerHTML;hlOn=!hlOn;if(hlOn){let h=raw.replace(/先帝/g,'<span class="hl1">先帝</span>').replace(/愚以為/g,'<span class="hl2">愚</span>以為');['臣亮言','臣本布衣','不以臣卑鄙','三顧臣','諮臣','知臣謹慎','寄臣以大事','此臣所以','託臣以討賊','治臣之罪','臣不勝'].forEach(p=>{h=h.replace(p,p.replace('臣','<span class="hl2">臣</span>'))});c.innerHTML=h}else c.innerHTML=raw;$('#hl').classList.toggle('on',hlOn)}
+
+/* 單字輸入框（相容 iPad 注音／手寫等輸入法的組字狀態） */
+function bindIme(el,next,back){let comp=false;const fin=()=>{let v=norm(el.value);if(v.length>1)v=v.slice(-1);el.value=v;if(v.length===1&&next)next()};
+ el.addEventListener('compositionstart',()=>comp=true);el.addEventListener('compositionend',()=>{comp=false;fin()});
+ el.addEventListener('input',()=>{if(!comp)fin()});el.addEventListener('keydown',e=>{if(e.key==='Backspace'&&el.value===''&&!comp&&back)back()})}
+function mk(cls,ph,num){const e=document.createElement('input');e.type='text';e.className='ci cipher '+cls+(num?' n':'');e.placeholder=ph||'';if(num){e.inputMode='numeric';e.pattern='[0-9]*'}
+ e.autocomplete='off';e.autocapitalize='off';e.setAttribute('autocorrect','off');e.spellcheck=false;return e}
+function linear(sel){const l=$$(sel);l.forEach((e,i)=>bindIme(e,()=>l[i+1]&&l[i+1].focus(),()=>l[i-1]&&l[i-1].focus()))}
+function buildInputs(){
+ const b1=$('#s1box');for(let i=0;i<6;i++){if(i&&i%2===0){const s=document.createElement('span');s.className='sep';s.textContent='-';b1.appendChild(s)}const e=mk('s1',''  ,true);e.setAttribute('aria-label','密碼第'+(i+1)+'碼');b1.appendChild(e)}
+ const a=$('#s2abox');'一二三四五六'.split('').forEach((p,i)=>{if(i===3){const s=document.createElement('span');s.className='sep serif';s.textContent='，';a.appendChild(s)}a.appendChild(mk('s2a',p))});
+ const b=$('#s2bbox');for(let i=1;i<=9;i++)b.appendChild(mk('s2b',String(i)));
+ linear('.s1');linear('.s2a');linear('.s2b')}
+
+/* 第四關：縱橫填字 */
+const CL={V1:{lab:'直1',k:'直 1（7字）',text:'先帝不以臣卑鄙',q:'先帝「容忍」了丞相什麼？（第 5 字與【橫 1】交會共用）',co:[[1,2],[2,2],[3,2],[4,2],[5,2],[6,2],[7,2]]},
+ H1:{lab:'橫1',k:'橫 1（4字）',text:'臣本布衣',q:'丞相自稱的身份？（首字與【直 1】交會共用）',co:[[5,2],[5,3],[5,4],[5,5]]},
+ H2:{lab:'橫2',k:'橫 2（15字）',text:'此臣所以報先帝而忠陛下之職分也',q:'為何丞相親自支持北伐？（第 7 字與【直 2】交會共用）',co:Array.from({length:15},(_,i)=>[9,i+1])},
+ V2:{lab:'直2',k:'直 2（6字）',text:'先帝知臣謹慎',q:'為何先帝臨終前將大事託付？（第 2 字與【橫 2】交會共用）',co:[[8,7],[9,7],[10,7],[11,7],[12,7],[13,7]]}};
+let act='V1';const cm={};
+function buildCW(){
+ Object.entries(CL).forEach(([k,o])=>o.co.forEach(([r,c],i)=>{const key=r+'-'+c;(cm[key]=cm[key]||{ch:o.text[i],cl:[],bd:[],el:null});cm[key].cl.push(k);if(i===0)cm[key].bd.push(o.lab)}));
+ const g=$('#cw');g.innerHTML='';
+ for(let r=1;r<=13;r++)for(let c=1;c<=15;c++){const info=cm[r+'-'+c];
+  if(!info){const d=document.createElement('div');d.className='e';g.appendChild(d);continue}
+  const w=document.createElement('div');w.className='cell';const e=document.createElement('input');e.type='text';e.className='cw cipher'+(info.cl.length>1?' x':'');e.setAttribute('aria-label','第'+r+'列第'+c+'行');
+  e.autocomplete='off';e.autocapitalize='off';e.setAttribute('autocorrect','off');e.spellcheck=false;
+  e.addEventListener('focus',()=>{if(!info.cl.includes(act))act=info.cl[0]});
+  bindIme(e,()=>mv(r,c,1),()=>mv(r,c,-1));w.appendChild(e);
+  if(info.bd.length){const b=document.createElement('span');b.className='bd';b.textContent=info.bd.join('/');w.appendChild(b)}
+  info.el=e;g.appendChild(w)}
+ ['H','V'].forEach(d=>{$('#cl'+d).innerHTML=Object.entries(CL).filter(([k])=>k[0]===d).map(([k,o])=>'<div class="it" onclick="focusClue(\''+k+'\')"><span>'+o.k+'</span><p>'+o.q+'</p></div>').join('')})}
+function mv(r,c,s){const o=CL[act],i=o.co.findIndex(p=>p[0]===r&&p[1]===c),n=o.co[i+s];if(i>-1&&n){const t=cm[n[0]+'-'+n[1]];t&&t.el.focus()}}
+function focusClue(k){act=k;const p=CL[k].co[0];cm[p[0]+'-'+p[1]].el.focus()}
+
+/* 依序闖關 */
+const CN=['一','二','三','四'],NM=['賓果','密碼鎖','雙重密令','縱橫填字'];
+const chk=[()=>({ok:bingoOK(),bad:[]}),
+ ()=>{const e='211313'.split(''),bad=$$('.s1').filter((x,i)=>norm(x.value)!==e[i]);return{ok:!bad.length,bad}},
+ ()=>{const a='親賢臣遠小人'.split(''),b='此誠危急存亡之秋也'.split(''),bad=[...$$('.s2a').filter((x,i)=>norm(x.value)!==a[i]),...$$('.s2b').filter((x,i)=>norm(x.value)!==b[i])];return{ok:!bad.length,bad}},
+ ()=>{const bad=Object.values(cm).filter(i=>norm(i.el.value)!==i.ch).map(i=>i.el);return{ok:!bad.length,bad}}];
+let passed=[0,0,0,0],cur=0;
+const unlocked=i=>passed.slice(0,i).every(Boolean);
+function badge(i,s){const e=$('#bd'+i);const m={ok:['✓ 已破譯','ok'],bad:['✕ 未完成／有誤','bad'],act:['進行中','act'],lock:['🔒 待解鎖','']}[s];e.textContent=m[0];e.className='chip '+m[1]}
+function render(){
+ for(let i=0;i<4;i++){$('#st'+i).classList.toggle('hidden',i!==cur);if(passed[i])badge(i,'ok');else if(unlocked(i)){if(!$('#bd'+i).textContent.includes('有誤'))badge(i,'act')}else badge(i,'lock')}
+ const n=$('#stepper');n.innerHTML='';
+ for(let i=0;i<4;i++){const u=unlocked(i),b=document.createElement('button');b.type='button';b.disabled=!u;
+  let c='step',ic=CN[i];if(passed[i]){c+=' done';ic='✓'}else if(i===cur)c+=' cur';else if(!u){c+=' lock';ic='🔒'}
+  b.className=c;b.innerHTML='<i>'+ic+'</i><span>第'+CN[i]+'關<small>・'+NM[i]+'</small></span>';b.onclick=()=>goStage(i);n.appendChild(b)}}
+function goStage(i){if(!unlocked(i))return;cur=i;render();scrollTo({top:0,behavior:'smooth'})}
+const fm=i=>$('#st'+i+' .m'),fc=i=>$('#st'+i+' .ck'),fn=i=>$('#st'+i+' .nx');
+function initFoot(){for(let i=0;i<4;i++){const f=document.createElement('div');f.className='foot';const last=i===3;
+ f.innerHTML='<p class="m"></p><div style="display:flex;gap:10px;flex-wrap:wrap">'+(i?'<button type="button" class="b-red serif ck">核驗本關</button>':'')+'<button type="button" class="b-grn serif nx hidden">'+(last?'🏅 領取北伐金牌':'進入第'+CN[i+1]+'關 →')+'</button></div>';
+ $('#st'+i).appendChild(f);fm(i).textContent=i?'':'完成本關任務後，將自動過關。';
+ if(fc(i))fc(i).onclick=()=>verify(i);fn(i).onclick=()=>last?openMedal():goStage(i+1)}}
+function verify(i){if(!unlocked(i)||passed[i])return;const r=chk[i]();if(r.ok)return pass(i);badge(i,'bad');r.bad.forEach(e=>{e.classList.remove('shake-error');void e.offsetWidth;e.classList.add('shake-error');setTimeout(()=>e.classList.remove('shake-error'),1200)});
+ const m=fm(i);m.className='m r';m.textContent='還有 '+r.bad.length+' 處未填或有誤（紅框標示），請對照原文修正後再核驗。'}
+function pass(i){if(passed[i])return;passed[i]=1;$$('#st'+i+' input').forEach(e=>{e.readOnly=true;e.classList.remove('shake-error')});
+ if(fc(i))fc(i).classList.add('hidden');fn(i).classList.remove('hidden');const m=fm(i);m.className='m g';m.textContent='✓ 第'+CN[i]+'關破譯成功！'+(i<3?'下一關已解鎖。':'四重密令全數破解！');render();summary();if(i===3)openMedal()}
+function summary(){const n=passed.filter(Boolean).length;$('#summary-feedback').textContent=n===4?'四重關卡全數破解，北伐金牌已可開啟！':'已通過 '+n+' / 4 關，請依序完成下一關。'}
+function openMedal(){if(!passed.every(Boolean)){$('#summary-feedback').innerHTML='<b style="color:var(--red)">請先依序通過全部四道關卡，才能開啟北伐金牌。</b>';return}
+ pauseTimer();$('#victory-time-text').textContent='通關剩餘時間：'+String(Math.floor(total/60)).padStart(2,'0')+':'+String(total%60).padStart(2,'0');$('#modal').classList.add('show')}
+function closeModal(){$('#modal').classList.remove('show')}
+function resetAllAnswers(){$$('.cipher').forEach(e=>{e.value='';e.readOnly=false;e.classList.remove('shake-error')});passed=[0,0,0,0];cur=0;newBingo();
+ for(let i=0;i<4;i++){const m=fm(i);m.className='m';m.textContent=i?'':'完成本關任務後，將自動過關。';if(fc(i))fc(i).classList.remove('hidden');fn(i).classList.add('hidden');$('#bd'+i).textContent=''}render();summary()}
+
+/* 第一關：九宮格文意賓果（只要 2、5、8 這一列全中即過關；要改題目請改這裡） */
+const BC=["今天下三分，益州疲敝","不宜妄自菲薄，引喻失義","先帝創業未半，而中道崩殂","宮中府中，俱為一體","三顧臣於草廬之中","親賢臣，遠小人","故五月渡瀘，深入不毛","營中之事，悉以咨之","不效，則治臣之罪"];
+const BL=[2,5,8];let bm=Array(9).fill(false);
+function newBingo(){bm=Array(9).fill(false);const g=$('#bingo');g.innerHTML='';
+ BC.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='bingo';b.textContent=t;b.onclick=()=>{if(passed[0])return;bm[i]=!bm[i];b.classList.toggle('on',bm[i]);if(bingoOK())pass(0)};g.appendChild(b)});bingoOK()}
+function bingoOK(){const c=$('#bingo').children;[...c].forEach(x=>x.classList.remove('line'));const hit=BL.every(i=>bm[i]);if(hit)BL.forEach(i=>c[i].classList.add('line'));$('#bingo-msg').textContent=hit?'🎉 賓果！':'';return hit}
+
+addEventListener('DOMContentLoaded',()=>{buildInputs();buildCW();newBingo();initFoot();render();summary();showTime()});
+</script>
+</body>
+</html>
